@@ -117,13 +117,10 @@ class ActionExecutor(private val context: Context) {
     }
 
     private fun bluetooth(on: Boolean): String {
-        val intent = if (Build.VERSION.SDK_INT >= 29) {
-            Intent(Settings.Panel.ACTION_BLUETOOTH)
-        } else {
-            Intent(Settings.ACTION_BLUETOOTH_SETTINGS)
-        }
-        context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        return "ব্লুটুথ প্যানেল খুলে দিয়েছি — সেখানে ${if (on) "অন" else "অফ"} করে দিন।"
+        context.startActivity(
+            Intent(Settings.ACTION_BLUETOOTH_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
+        return "ব্লুটুথ সেটিংস খুলে দিয়েছি — সেখানে ${if (on) "অন" else "অফ"} করে দিন।"
     }
 
     private fun setAlarm(hour: Int, minute: Int): String {
